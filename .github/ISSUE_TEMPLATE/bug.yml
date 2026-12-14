@@ -1,0 +1,15 @@
+name: Report a problem / Báo lỗi
+description: Reproduce a problem with invented subtitles.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong? / Bạn gặp lỗi gì?
+      description: Use invented text. No client material or personal information.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version / Trình duyệt và phiên bản

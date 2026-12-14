@@ -1,0 +1,37 @@
+name: Workflow request / Đề xuất tùy chỉnh
+description: Describe a custom rule using a fictional example. Không gửi tệp thật.
+title: "[Workflow] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public inquiry. Never post client material, personal or payment details. An inquiry creates no obligation. English and Vietnamese are welcome.
+        Đây là trao đổi công khai. Chỉ dùng dữ liệu giả lập, không gửi thông tin liên hệ hoặc thanh toán.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What should be checked? / Cần kiểm tra điều gì?
+      placeholder: Flag gaps below two frames at 25 fps.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Fictional input and expected result / Ví dụ giả và kết quả mong muốn
+      placeholder: A 70 ms gap should be flagged. An 80 ms gap should pass.
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope / Phạm vi
+      options:
+        - Free feature suggestion / Góp ý miễn phí
+        - Paid pilot inquiry / Hỏi về gói tùy chỉnh có phí
+    validations:
+      required: true
+  - type: input
+    id: budget
+    attributes:
+      label: Optional budget and timing / Ngân sách và thời gian dự kiến
+      placeholder: Optional. Do not add contact or billing details.
