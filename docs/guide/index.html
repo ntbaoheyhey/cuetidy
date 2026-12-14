@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'none'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <title>
+      How to fix overlapping SRT subtitles, reading speed and line breaks |
+      CueTidy
+    </title>
+    <meta
+      name="description"
+      content="Three captions from a ferry crossing show how to fix a timing overlap, slow down a fast line and split a long one. Try the sample locally, without uploading any files."
+    />
+    <link rel="canonical" href="https://ntbaoheyhey.github.io/cuetidy/guide/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ntbaoheyhey.github.io/cuetidy/guide/"
+    />
+    <link
+      rel="alternate"
+      hreflang="vi"
+      href="https://ntbaoheyhey.github.io/cuetidy/huong-dan/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://ntbaoheyhey.github.io/cuetidy/guide/"
+    />
+    <meta
+      property="og:title"
+      content="How to fix overlapping SRT subtitles, reading speed and line breaks"
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://ntbaoheyhey.github.io/cuetidy/guide/"
+    />
+    <meta
+      property="og:image"
+      content="https://ntbaoheyhey.github.io/cuetidy/preview.png"
+    />
+    <meta
+      property="og:description"
+      content="Three captions from a ferry crossing show how to fix a timing overlap, slow down a fast line and split a long one. Try the sample locally, without uploading any files."
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../howto.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../index.html?lang=en"
+        ><img alt="" src="../mark.svg" width="36" height="36" />CueTidy</a
+      >
+      <nav>
+        <a class="app" href="../index.html?lang=en">Open checker</a
+        ><a href="../huong-dan/index.html" lang="vi">Tiếng Việt</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>Fix three common SRT errors</h1>
+          <p>
+            Three captions from a ferry crossing show how to fix a timing
+            overlap, slow down a fast line and split a long one. Try the sample
+            locally, without uploading any files.
+          </p>
+          <div class="choices">
+            <a class="primary" href="../index.html?lang=en&amp;sample=ferry"
+              >Try the example</a
+            ><a href="ferry.srt" download="ferry.srt">Download ferry.srt</a>
+          </div>
+        </div>
+        <figure>
+          <div class="frame">
+            One last boat was crossing<br />the river before dark.
+          </div>
+          <figcaption>
+            <span>Cue 3 after wrapping</span
+            ><code>00:00:04,400 – 00:00:08,700</code>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="changes">
+        <h2>What changes in the sample?</h2>
+        <ol>
+          <li>
+            <div>
+              <h3>Separate overlapping cues</h3>
+              <div class="metric">
+                <span class="was">00:00:02,400</span
+                ><span class="now">00:00:02,120</span>
+              </div>
+            </div>
+            <p>
+              Cue 2 starts at 2.200 seconds, 200 ms before cue 1 ends. To leave
+              an 80 ms gap, subtract 80 ms from the second start. Cue 1 now ends
+              at 2.120 seconds. Neither start time moves.
+            </p>
+          </li>
+          <li>
+            <div>
+              <h3>Give viewers time to read</h3>
+              <div class="metric">
+                <span class="was">00:00:03,200</span
+                ><span class="now">00:00:03,612</span>
+              </div>
+            </div>
+            <p>
+              “We could hear the ferry.” has 24 characters in one second. At 17
+              characters per second it needs 1,412 ms, rounded up. Extending the
+              end by 412 ms still leaves 788 ms before cue 3.
+            </p>
+          </li>
+          <li>
+            <div>
+              <h3>Wrap a long line</h3>
+              <div class="metric">
+                <span class="was">49 characters</span
+                ><span class="now">26 + 22</span>
+              </div>
+            </div>
+            <p>
+              Cue 3 exceeds the 42-character line limit. Splitting at the space
+              after “crossing” produces two shorter lines. Check the actual
+              video with the target font. A line that fits here can still cover
+              someone’s face.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section class="bottom">
+        <div>
+          <h2>Check before you export</h2>
+          <p>
+            In the example, switch between Original and Preview. Apply all three
+            suggestions and check the Issues tab. The three cues should now be
+            clear. Export the SRT and compare the timestamps above.
+          </p>
+          <p>
+            These are adjustable editing preferences. Intentional overlaps,
+            speaker changes and short pauses need an editorial check against the
+            audio.
+          </p>
+          <div class="choices">
+            <a class="primary" href="../index.html?lang=en&amp;sample=ferry"
+              >Try the example</a
+            >
+          </div>
+        </div>
+        <div>
+          <h2>Working with a team?</h2>
+          <p>
+            The CSV report keeps cue numbers and measurements but leaves
+            dialogue out. Share it only if those timings can be shared. Use the
+            ZIP export to keep each SRT alongside its report.
+          </p>
+          <p>
+            Need another check? Describe it with invented values, such as a
+            minimum gap of two frames at 25 fps. GitHub issues are public. Keep
+            client files, contact details and billing information private.
+          </p>
+          <div class="choices">
+            <a
+              href="https://github.com/ntbaoheyhey/cuetidy/issues/new?template=workflow.yml"
+              rel="noreferrer"
+              >Suggest a rule on GitHub</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>The example uses original, fictional dialogue.</span
+      ><a href="https://github.com/ntbaoheyhey/cuetidy" rel="noreferrer"
+        >Source and offline edition</a
+      >
+    </footer>
+  </body>
+</html>

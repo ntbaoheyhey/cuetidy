@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:02,400
+The lights came on.
+
+2
+00:00:02,200 --> 00:00:03,200
+We could hear the ferry.
+
+3
+00:00:04,400 --> 00:00:08,700
+One last boat was crossing the river before dark.

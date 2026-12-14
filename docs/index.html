@@ -11,11 +11,32 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
     />
-    <title>CueTidy · SRT subtitle checker and repair</title>
+    <title>SRT subtitle checker and batch repair | CueTidy</title>
+    <link rel="canonical" href="https://ntbaoheyhey.github.io/cuetidy/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="CueTidy · Check and fix SRT subtitles locally"
+    />
+    <meta
+      property="og:description"
+      content="Check overlaps, reading speed and line breaks. Review each change, then export subtitles and a CSV without dialogue."
+    />
+    <meta property="og:url" content="https://ntbaoheyhey.github.io/cuetidy/" />
+    <meta
+      property="og:image"
+      content="https://ntbaoheyhey.github.io/cuetidy/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="The subtitle preview, cue list and line-wrap suggestion in CueTidy"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="style.css" />
     <script defer src="core.js"></script>
     <script defer src="zip.js"></script>
+    <script defer src="lesson.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
@@ -163,12 +184,23 @@
       <div id="status" role="status" aria-live="polite"></div>
       <footer>
         <p data-t="note"></p>
-        <a
-          href="https://github.com/ntbaoheyhey/cuetidy#readme"
-          data-t="guide"
-          target="_blank"
-          rel="noopener noreferrer"
-        ></a>
+        <nav class="helpLinks" aria-label="Help">
+          <a
+            id="howto"
+            href="guide/index.html"
+            data-t="guide"
+            target="_blank"
+            rel="noopener noreferrer"
+            >SRT guide</a
+          >
+          <a
+            href="https://github.com/ntbaoheyhey/cuetidy/issues/new?template=workflow.yml"
+            data-t="rule"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Suggest a rule</a
+          >
+        </nav>
       </footer>
     </main>
     <dialog id="entry">

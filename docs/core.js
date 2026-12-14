@@ -144,12 +144,13 @@
         fixes = [];
       if (lines !== cue.lines) fixes.push("wrap");
       let end = cue.end;
-      if (next && cue.start >= activeUntil && !issues.includes("blank")) {
+      if (next && !issues.includes("blank")) {
         const earliest =
           cue.start + Math.max(800, Math.ceil((chars * 1000) / cps));
         const latest = next.start - gap;
         // Never invent time past the file, move a start, or shorten a fast cue.
         if (
+          cue.start >= activeUntil &&
           cue.end > next.start &&
           cue.end - next.start <= 250 &&
           latest >= earliest
@@ -157,6 +158,8 @@
           end = latest;
           fixes.push("trim");
         } else if (
+          // An earlier overlap is unchanged if it ends before the added time.
+          cue.end >= activeUntil &&
           issues.includes("fast") &&
           earliest <= latest &&
           earliest - end <= 700

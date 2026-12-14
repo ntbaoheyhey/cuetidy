@@ -110,3 +110,58 @@ test("CSV contains measurements and no dialogue, ZIP has plain file names", asyn
   assert.throws(() => zip([["../secret", "test"]]));
   assert.ok(zip([["01-ví dụ.csv", text]]).size > text.length);
 });
+
+test("a short incoming overlap need not block a safe extension into silence", () => {
+  const a = [
+    c(0, 2400, "one"),
+    c(2200, 3200, "x".repeat(23)),
+    c(4400, 8700, "three"),
+  ];
+  const b = suggest(a);
+  assert.deepEqual(
+    b.map((cue) => cue.end),
+    [2120, 3553, 8700],
+  );
+  assert.deepEqual(
+    inspect(b).map((m) => m.issues),
+    [[], [], []],
+  );
+  // Applying only the second suggestion may not increase any overlap.
+  assert.equal(inspect([a[0], b[1], a[2]])[1].overlap, 200);
+  // The previous caption still covers the proposed extension here.
+  assert.equal(suggest([c(0, 3800, "one"), a[1], a[2]])[1].end, 3200);
+});
+
+test("both guide examples match their real edits, exports and reports", () => {
+  const lesson = require("../docs/lesson.js");
+  for (const locale of ["en", "vi"]) {
+    const folder = locale === "vi" ? "huong-dan" : "guide";
+    const file = require("node:path").join(
+      __dirname,
+      "../docs",
+      folder,
+      "ferry.srt",
+    );
+    assert.equal(
+      require("node:fs").readFileSync(file, "utf8").replaceAll("\r\n", "\n"),
+      lesson(locale),
+    );
+    const raw = parse(lesson(locale)),
+      edited = suggest(raw);
+    assert.deepEqual(
+      edited.map((c) => c.fixes),
+      [["trim"], ["extend"], ["wrap"]],
+    );
+    assert.deepEqual(
+      edited.map((c) => c.end),
+      [2120, locale === "vi" ? 3553 : 3612, 8700],
+    );
+    assert.deepEqual(
+      inspect(parse(serialize(edited))).map((m) => m.issues),
+      [[], [], []],
+    );
+    const report = csv(edited, defaults, new Set([0, 1, 2]));
+    assert.ok(!report.includes(raw[0].lines[0]));
+    assert.equal(edited[2].lines.join(" "), raw[2].lines[0]);
+  }
+});

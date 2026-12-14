@@ -1,0 +1,256 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color: #163832;
+  background: #f4f6f2;
+  font:
+    1rem/1.55 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+}
+body,
+h1,
+h2,
+p,
+figure {
+  margin: 0;
+}
+body {
+  max-width: 1080px;
+  margin: auto;
+  padding: 0 2rem;
+}
+a {
+  color: #0b604b;
+  font-weight: 600;
+  text-underline-offset: 0.21em;
+}
+a:focus-visible {
+  outline: 3px solid #10735d;
+  outline-offset: 4px;
+}
+header,
+nav,
+.brand,
+footer,
+.choices {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+}
+header,
+footer {
+  justify-content: space-between;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #ccd8ce;
+}
+.brand {
+  color: #143e38;
+  gap: 0.55rem;
+  font-size: 1.45rem;
+  font-weight: 750;
+  letter-spacing: -0.05rem;
+  text-decoration: none;
+}
+main > section {
+  padding: 2.2rem 0;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.4rem;
+  align-items: center;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.048em;
+  margin-bottom: 1.1rem;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 1.55rem;
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+}
+p {
+  max-width: 69ch;
+  color: #415650;
+}
+p + p {
+  margin-top: 0.8rem;
+}
+nav,
+footer,
+.choices {
+  flex-wrap: wrap;
+  font-size: 0.9375rem;
+}
+.choices {
+  margin-top: 1.35rem;
+  gap: 0.9rem 1.3rem;
+}
+.primary {
+  background: #143e38;
+  color: white;
+  text-decoration: none;
+  padding: 0.75rem 1.1rem;
+  border-radius: 0.65rem;
+  display: inline-block;
+}
+.primary:hover {
+  background: #235c50;
+}
+figure {
+  border-radius: 1rem;
+  background: #113337;
+  overflow: hidden;
+  color: #fff;
+}
+.frame {
+  display: flex;
+  min-height: 14rem;
+  align-items: center;
+  text-align: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  padding: 1.4rem 0.8rem;
+  background:
+    linear-gradient(transparent 34%, #071c27b0),
+    url(dusk.svg) center/cover;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 650;
+  text-shadow: 0 0 5px #102534;
+}
+figcaption {
+  padding: 1rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.89rem;
+  font-variant-numeric: tabular-nums;
+}
+.changes {
+  padding: 1.6rem 2rem;
+  background: #fff;
+  border-radius: 1rem;
+  border: 1px solid #dae2db;
+}
+.changes ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.changes h2 {
+  padding-bottom: 1.2rem;
+}
+li {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.78fr) 1.28fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.6rem 0;
+  border-top: 1px solid #dfe7e1;
+}
+li:last-child {
+  padding-bottom: 0.25rem;
+}
+h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  letter-spacing: -0.015em;
+}
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  color: #127454;
+}
+.was {
+  color: #984823;
+  text-decoration: line-through;
+}
+.now {
+  font-weight: 700;
+}
+.bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+.bottom p {
+  margin-top: 0.75rem;
+}
+footer {
+  border-block: 1px solid #ccd8ce;
+  margin-bottom: 1.65rem;
+  color: #4b615a;
+  font-size: 0.9rem;
+}
+@media (max-width: 810px) {
+  body {
+    padding: 0 1.15rem;
+  }
+  .intro,
+  .bottom,
+  li {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .intro {
+    padding-top: 1.75rem;
+  }
+  .changes {
+    padding: 1.3rem 1rem;
+  }
+  li {
+    gap: 0.7rem;
+    padding: 1.1rem 0;
+  }
+  nav {
+    gap: 0.8rem;
+  }
+  header {
+    gap: 0.8rem;
+  }
+  .frame {
+    min-height: 12rem;
+  }
+  .brand {
+    font-size: 1.24rem;
+  }
+  header img {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (max-width: 470px) {
+  header .app {
+    display: none;
+  }
+  .frame {
+    font-size: 1.12rem;
+  }
+  .choices {
+    font-size: 0.92rem;
+  }
+  figcaption {
+    font-size: 0.85rem;
+  }
+  main > section {
+    padding: 1.5rem 0;
+  }
+  footer {
+    gap: 0.6rem;
+  }
+}

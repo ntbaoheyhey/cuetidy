@@ -32,7 +32,8 @@
       "Files stay in this tab. Exports use the changes you apply. Review timing against the audio.",
       "Tệp chỉ nằm trong tab này. Bản xuất chỉ gồm chỉnh sửa bạn đã áp dụng. Hãy đối chiếu thời gian với âm thanh.",
     ],
-    guide: ["Guide & source", "Hướng dẫn và mã nguồn"],
+    guide: ["SRT guide", "Hướng dẫn SRT"],
+    rule: ["Suggest a rule", "Đề xuất quy tắc"],
     pasted: ["Paste plain SRT text here.", "Dán nội dung SRT vào đây."],
     cancel: ["Cancel", "Hủy"],
     check: ["Check text", "Kiểm tra"],
@@ -117,7 +118,16 @@
     remaining: ["Cues still flagged", "Số câu còn cảnh báo"],
     timed: ["Time adjustment", "Chỉnh thời gian"],
   };
-  let vi = navigator.language?.startsWith("vi") ? 1 : 0;
+  const params = new URLSearchParams(location.search);
+  const lang = params.get("lang");
+  let vi =
+    lang === "vi"
+      ? 1
+      : lang === "en"
+        ? 0
+        : Number(navigator.language?.startsWith("vi") ?? false);
+  const practice = params.get("sample") === "ferry";
+  const sampleLocale = vi ? "vi" : "en";
   const t = (key) => labels[key][vi];
   const demo = [
     "1\n00:00:00,800 --> 00:00:05,200\nBy sunset, the last train had already crossed the valley.",
@@ -163,7 +173,14 @@
   }
   function localize() {
     document.documentElement.lang = vi ? "vi" : "en";
-    document.title = "CueTidy · " + t("title");
+    document.title = vi
+      ? "Kiểm tra và sửa phụ đề SRT hàng loạt | CueTidy"
+      : "SRT subtitle checker and batch repair | CueTidy";
+    $("howto").href = vi ? "huong-dan/index.html" : "guide/index.html";
+    $("howto").parentElement.setAttribute(
+      "aria-label",
+      vi ? "Trợ giúp" : "Help",
+    );
     document
       .querySelectorAll("[data-t]")
       .forEach((el) => (el.textContent = t(el.dataset.t)));
@@ -566,7 +583,14 @@
   });
   function start() {
     $("raw").value = "";
-    load([init("last-train.srt", api.parse(demo))], true);
+    if (practice) {
+      load(
+        [init("ferry.srt", api.parse(window.cueLesson(sampleLocale)))],
+        true,
+      );
+    } else {
+      load([init("last-train.srt", api.parse(demo))], true);
+    }
   }
   start();
   localize();

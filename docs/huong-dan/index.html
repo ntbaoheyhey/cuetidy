@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'none'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <title>
+      Cách sửa phụ đề SRT bị chồng thời gian, chữ chạy nhanh và dòng dài |
+      CueTidy
+    </title>
+    <meta
+      name="description"
+      content="Thử sửa ba câu phụ đề trong một cảnh chờ tàu. Bạn sẽ tách hai câu bị chồng giờ, tăng thời gian đọc và chia một dòng dài mà không cần tải tệp lên mạng."
+    />
+    <link
+      rel="canonical"
+      href="https://ntbaoheyhey.github.io/cuetidy/huong-dan/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ntbaoheyhey.github.io/cuetidy/guide/"
+    />
+    <link
+      rel="alternate"
+      hreflang="vi"
+      href="https://ntbaoheyhey.github.io/cuetidy/huong-dan/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://ntbaoheyhey.github.io/cuetidy/guide/"
+    />
+    <meta
+      property="og:title"
+      content="Cách sửa phụ đề SRT bị chồng thời gian, chữ chạy nhanh và dòng dài"
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://ntbaoheyhey.github.io/cuetidy/huong-dan/"
+    />
+    <meta
+      property="og:image"
+      content="https://ntbaoheyhey.github.io/cuetidy/preview.png"
+    />
+    <meta
+      property="og:description"
+      content="Thử sửa ba câu phụ đề trong một cảnh chờ tàu. Bạn sẽ tách hai câu bị chồng giờ, tăng thời gian đọc và chia một dòng dài mà không cần tải tệp lên mạng."
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../howto.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../index.html?lang=vi"
+        ><img alt="" src="../mark.svg" width="36" height="36" />CueTidy</a
+      >
+      <nav>
+        <a class="app" href="../index.html?lang=vi">Mở công cụ</a
+        ><a href="../guide/index.html" lang="en">English</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>Sửa ba lỗi phụ đề SRT thường gặp</h1>
+          <p>
+            Thử sửa ba câu phụ đề trong một cảnh chờ tàu. Bạn sẽ tách hai câu bị
+            chồng giờ, tăng thời gian đọc và chia một dòng dài mà không cần tải
+            tệp lên mạng.
+          </p>
+          <div class="choices">
+            <a class="primary" href="../index.html?lang=vi&amp;sample=ferry"
+              >Mở ví dụ</a
+            ><a href="ferry.srt" download="ferry.srt">Tải tệp ferry.srt</a>
+          </div>
+        </div>
+        <figure>
+          <div class="frame">
+            Chuyến tàu cuối cùng vừa<br />rời bến khi trời sắp tối.
+          </div>
+          <figcaption>
+            <span>Câu 3 sau khi ngắt dòng</span
+            ><code>00:00:04,400 – 00:00:08,700</code>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="changes">
+        <h2>Ba câu thay đổi thế nào?</h2>
+        <ol>
+          <li>
+            <div>
+              <h3>Tách hai câu chồng giờ</h3>
+              <div class="metric">
+                <span class="was">00:00:02,400</span
+                ><span class="now">00:00:02,120</span>
+              </div>
+            </div>
+            <p>
+              Câu 2 bắt đầu ở giây 2,200, sớm hơn lúc câu 1 kết thúc 200 ms. Để
+              chừa khoảng nghỉ 80 ms, lấy 2,200 trừ 0,080. Câu 1 giờ kết thúc ở
+              giây 2,120. Cả hai câu vẫn bắt đầu đúng lúc cũ.
+            </p>
+          </li>
+          <li>
+            <div>
+              <h3>Cho người xem đủ thời gian đọc</h3>
+              <div class="metric">
+                <span class="was">00:00:03,200</span
+                ><span class="now">00:00:03,553</span>
+              </div>
+            </div>
+            <p>
+              “Tôi nghe tiếng còi tàu.” có 23 ký tự trong một giây, tính cả
+              khoảng trắng và dấu chấm. Với ngưỡng 17 ký tự mỗi giây, câu này
+              cần ít nhất 1.353 ms. Kéo dài 353 ms vẫn còn 847 ms trước câu 3.
+            </p>
+          </li>
+          <li>
+            <div>
+              <h3>Ngắt dòng dài</h3>
+              <div class="metric">
+                <span class="was">50 ký tự</span
+                ><span class="now">24 + 25</span>
+              </div>
+            </div>
+            <p>
+              Câu 3 vượt ngưỡng 42 ký tự mỗi dòng. Đổi khoảng trắng sau từ “vừa”
+              thành dấu xuống dòng giúp giữ nguyên cụm “rời bến”. Xem lại với
+              phông chữ và khung hình thật để tránh che mặt người nói.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section class="bottom">
+        <div>
+          <h2>Kiểm tra trước khi xuất</h2>
+          <p>
+            Trong ví dụ, chuyển giữa Bản gốc và Xem trước. Áp dụng cả ba gợi ý
+            rồi mở mục Có lỗi. Cả ba câu đều sẽ hết cảnh báo. Xuất SRT và so với
+            các mốc ở trên.
+          </p>
+          <p>
+            Các ngưỡng này có thể tùy chỉnh. Hãy nghe lại âm thanh khi hai người
+            nói cùng lúc, đổi người nói hoặc có khoảng nghỉ ngắn.
+          </p>
+          <div class="choices">
+            <a class="primary" href="../index.html?lang=vi&amp;sample=ferry"
+              >Mở ví dụ</a
+            >
+          </div>
+        </div>
+        <div>
+          <h2>Khi làm việc theo nhóm</h2>
+          <p>
+            Báo cáo CSV giữ số thứ tự câu và số đo, bỏ phần lời thoại. Chỉ chia
+            sẻ khi được phép gửi các mốc thời gian đó. Dùng bản ZIP để có đủ tệp
+            SRT và báo cáo cho từng tệp.
+          </p>
+          <p>
+            Nếu cần kiểm tra thêm, hãy dùng ví dụ giả như khoảng nghỉ tối thiểu
+            hai khung hình ở 25 fps. Yêu cầu GitHub hiển thị công khai. Đừng gửi
+            tệp khách hàng, thông tin liên hệ hoặc thanh toán.
+          </p>
+          <div class="choices">
+            <a
+              href="https://github.com/ntbaoheyhey/cuetidy/issues/new?template=workflow.yml"
+              rel="noreferrer"
+              >Đề xuất quy tắc trên GitHub</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Lời thoại mẫu do chúng tôi tự đặt.</span
+      ><a href="https://github.com/ntbaoheyhey/cuetidy" rel="noreferrer"
+        >Mã nguồn và bản ngoại tuyến</a
+      >
+    </footer>
+  </body>
+</html>

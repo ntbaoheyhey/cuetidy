@@ -4,9 +4,11 @@
 
 Check a batch of SRT subtitles after transcription or translation. Review named timing problems, see each proposed line break, then export the edits you accept. A separate CSV lets a producer review cue numbers and measurements without reading the dialogue.
 
-![CueTidy showing a line break and timing review for a seven-cue sample](preview.png)
+![CueTidy showing a line break and timing review for a seven-cue sample](docs/preview.png)
 
 ## Try a review
+
+[Work through a three-cue repair](https://ntbaoheyhey.github.io/cuetidy/guide/) or [open the practice file](https://ntbaoheyhey.github.io/cuetidy/?lang=en&sample=ferry). The timing example keeps an 80 ms pause between two cues and makes room for a fast line without moving its start. To test the original demo instead, open the checker without parameters.
 
 1. Open the sample. Switch between **Original** and **Preview** on cue 1. The proposal balances two lines without changing words.
 2. Click **Apply all** on this sample. Four cues change. Cue 7 stays flagged because it needs more reading time and the file has no later cue to establish how much room is available.
@@ -29,6 +31,8 @@ For teams with an existing delivery checklist, a small paid pilot starts at **US
 [Describe a workflow](https://github.com/ntbaoheyhey/cuetidy/issues/new?template=workflow.yml) with a fictional example, acceptance criteria and a budget if you have one. Requests are public. Never include a real client file, contact details or payment information. An issue is an inquiry. Scope, delivery, price and a suitable payment channel need agreement before any paid work begins. Development is AI-assisted. The existing tool, bug reports and normal feature requests are free.
 
 ## Tiếng Việt
+
+[Hướng dẫn sửa ba lỗi SRT](https://ntbaoheyhey.github.io/cuetidy/huong-dan/) · [Mở tệp thực hành](https://ntbaoheyhey.github.io/cuetidy/?lang=vi&sample=ferry)
 
 [Mở CueTidy](https://ntbaoheyhey.github.io/cuetidy/) và chọn **VI**. Thả tệp SRT vào trang, chọn ngưỡng đọc, so sánh **Bản gốc** với **Xem trước** rồi áp dụng các gợi ý phù hợp. Bấm **Xuất SRT** để lưu tệp đang xem. Khi có nhiều tệp, chọn xuất ZIP để nhận tất cả phụ đề và báo cáo CSV. Kiểm tra lại với âm thanh trước khi giao. Tải bản ngoại tuyến rồi mở `index.html` để dùng khi không có mạng.
 
