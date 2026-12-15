@@ -7,7 +7,7 @@ const root = 'https://ntbaoheyhey.github.io/cuetidy/';
 const key = readFileSync(join(process.env.RUNNER_TEMP, 'indexnow'), 'utf8');
 if (!/^[0-9a-f]{40}$/.test(key)) throw new Error('Unexpected IndexNow key format');
 const keyLocation = root + key + '.txt';
-const urlList = [root, root + 'guide/', root + 'huong-dan/'];
+const urlList = [root, root + 'audit/'];
 
 async function served(url, expected) {
   try {
@@ -44,5 +44,5 @@ const result = await fetch('https://api.indexnow.org/indexnow', {
   signal: AbortSignal.timeout(25000),
   body: JSON.stringify({ host: new URL(root).hostname, key, keyLocation, urlList }),
 });
-console.log('IndexNow response for three public URLs: HTTP ' + result.status);
+console.log('IndexNow response for two public URLs, HTTP ' + result.status);
 if (![200, 202].includes(result.status)) throw new Error('IndexNow did not accept the request.');

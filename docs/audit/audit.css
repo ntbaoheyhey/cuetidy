@@ -1,0 +1,403 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  font:
+    16px/1.52 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  background: #f5f7f3;
+  color: #143e38;
+}
+body {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+a {
+  color: #0b604b;
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+header,
+footer,
+.brand,
+nav,
+.row,
+.controls,
+.bar,
+.file,
+.finding {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header,
+.row,
+.bar,
+.file {
+  justify-content: space-between;
+}
+header {
+  padding: 22px 0;
+}
+.brand {
+  text-decoration: none;
+  color: #143e38;
+  font-weight: 750;
+  font-size: 1.45rem;
+  letter-spacing: -0.05rem;
+  gap: 9px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  letter-spacing: -0.038em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+  margin: 8px 0 14px;
+}
+h2 {
+  font-size: 1.6rem;
+}
+h3 {
+  font-size: 0.96rem;
+  overflow-wrap: anywhere;
+}
+button,
+select {
+  font: inherit;
+  cursor: pointer;
+  font-weight: 640;
+  padding: 10px 15px;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #116b55;
+  color: #fff;
+}
+button:disabled,
+select:disabled {
+  cursor: wait;
+  opacity: 0.66;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+nav {
+  gap: 2px;
+  background: #e2eae4;
+  padding: 3px;
+  border-radius: 11px;
+}
+nav button {
+  background: transparent;
+  color: #365b52;
+  font-size: 0.86rem;
+  padding: 4px 12px;
+  min-height: 33px;
+  border-radius: 8px;
+}
+nav button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 4px #183d3221;
+  color: #164a40;
+}
+#drop {
+  background: #123f38;
+  color: white;
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  align-items: center;
+  gap: 26px;
+  border-radius: 22px;
+  padding: 32px 38px;
+}
+#drop.active {
+  box-shadow: 0 0 0 5px #81c841;
+}
+#drop p {
+  max-width: 54ch;
+  color: #dce9e1;
+}
+#drop .kicker {
+  color: #bcf471;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+.picker {
+  border: 1px dashed #81a99c;
+  border-radius: 15px;
+  text-align: center;
+  background: #ffffff07;
+  padding: 19px;
+}
+#open {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  padding: 11px 20px;
+  background: #bcf471;
+  color: #123f38;
+}
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 20px;
+  height: 20px;
+}
+.picker p {
+  font-size: 0.86rem;
+  margin: 10px auto 0;
+  text-wrap: balance;
+}
+.row {
+  margin: 30px 0 16px;
+  flex-wrap: wrap;
+}
+#stats {
+  margin-top: 5px;
+  color: #4a655e;
+  font-size: 0.94rem;
+}
+.controls {
+  flex-wrap: wrap;
+  gap: 9px;
+}
+label {
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 3px;
+}
+select,
+.outline {
+  border-color: #c2d2cb;
+  background: #fff;
+  color: #153f39;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 18px;
+}
+.panel {
+  background: white;
+  border: 1px solid #cfddd6;
+  box-shadow: 0 3px 7px #20393104;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.bar {
+  padding: 12px 17px;
+  color: #34584f;
+  background: #e5ede7;
+  border-bottom: 1px solid #d6e1db;
+}
+.bar span {
+  font-size: 0.83rem;
+  flex-shrink: 0;
+}
+#list,
+#findings {
+  overflow-y: auto;
+  max-height: 345px;
+  scroll-padding: 8px;
+}
+.file {
+  gap: 11px;
+  width: 100%;
+  background: #fff;
+  color: #143d38;
+  text-align: left;
+  min-height: 66px;
+  border: 0;
+  border-radius: 0;
+  padding: 12px 17px;
+}
+.file + .file,
+.finding + .finding {
+  border-top: 1px solid #e1e9e4;
+}
+.file[aria-pressed="true"] {
+  background: #edf7f0;
+  box-shadow: inset 4px 0 0 #167d61;
+}
+.num,
+.time {
+  font-family: ui-monospace, monospace;
+  font-size: 0.81rem;
+  font-variant-numeric: tabular-nums;
+  color: #526f67;
+}
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.98rem;
+}
+small {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 450;
+  color: #516d64;
+  margin-top: 2px;
+}
+.n {
+  padding: 2px 9px;
+  background: #ffefd8;
+  color: #814419;
+  border-radius: 20px;
+  font-size: 0.87rem;
+}
+.good {
+  background: #e1f1e3;
+  color: #22603e;
+}
+.finding {
+  align-items: flex-start;
+  padding: 14px 17px;
+  gap: 14px;
+}
+.finding .where {
+  min-width: 82px;
+  flex-shrink: 0;
+}
+.finding strong {
+  display: block;
+  font-size: 0.97rem;
+}
+.finding p {
+  font-size: 0.9rem;
+  color: #516b63;
+}
+.quiet {
+  padding: 22px 17px;
+  color: #44625b;
+}
+.note,
+#error {
+  padding: 14px 0 0;
+  color: #4a635c;
+  font-size: 0.92rem;
+}
+#error {
+  font-weight: 600;
+  color: #9e3e22;
+}
+details {
+  margin-top: 14px;
+  font-size: 0.93rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 680;
+}
+details p {
+  margin-top: 9px;
+  max-width: 80ch;
+}
+footer {
+  margin-top: 26px;
+  padding: 20px 0 36px;
+  gap: 12px 25px;
+  border-top: 1px solid #cedbd5;
+  font-size: 0.93rem;
+  flex-wrap: wrap;
+}
+:focus-visible {
+  outline: 3px solid #096aa5;
+  outline-offset: 3px;
+}
+.file:focus-visible,
+#findings:focus-visible {
+  outline-offset: -4px;
+}
+#open:focus-visible {
+  outline-color: #fff;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 840px) {
+  body {
+    padding: 0 18px;
+  }
+  .split,
+  #drop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #drop {
+    padding: 24px;
+    gap: 17px;
+  }
+  .picker {
+    padding: 15px;
+  }
+  .row {
+    margin-top: 22px;
+  }
+  #list {
+    max-height: 245px;
+  }
+}
+@media (max-width: 500px) {
+  header {
+    padding: 14px 0;
+  }
+  body {
+    padding: 0 14px;
+  }
+  #drop {
+    padding: 19px;
+  }
+  .controls,
+  label {
+    width: 100%;
+  }
+  label {
+    justify-content: space-between;
+  }
+  .controls button {
+    flex: auto;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  .finding {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .finding .where {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    width: 100%;
+  }
+  .bar {
+    flex-wrap: wrap;
+    gap: 3px 12px;
+  }
+  .picker p {
+    font-size: 0.81rem;
+  }
+  .file {
+    padding: 11px 13px;
+  }
+}

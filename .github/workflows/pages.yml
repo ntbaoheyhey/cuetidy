@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       announce:
-        description: Notify IndexNow once for the updated checker and both guides
+        description: Notify IndexNow once for the updated checker and batch audit
         type: boolean
         default: false
 permissions:

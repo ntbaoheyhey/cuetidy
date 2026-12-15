@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <title>Batch SRT and WebVTT timing checker | CueTidy</title>
+    <meta
+      name="description"
+      content="Check up to 100 SRT and WebVTT files in your browser. Spot blank captions, reversed times and overlapping cues. Export one CSV without dialogue or file names."
+    />
+    <link rel="canonical" href="https://ntbaoheyhey.github.io/cuetidy/audit/" />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="audit.css" />
+    <script src="check.js" defer></script>
+    <script src="screen.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="../index.html" id="back" class="brand"
+        ><img src="../mark.svg" width="36" height="36" alt="" />CueTidy</a
+      >
+      <nav aria-label="Language">
+        <button id="en" lang="en">EN</button
+        ><button id="vi" lang="vi">VI</button>
+      </nav>
+    </header>
+    <main>
+      <section id="drop">
+        <div>
+          <p class="kicker" data-i="kicker">SRT + WEBVTT</p>
+          <h1 data-i="title">Batch caption check</h1>
+          <p data-i="intro">
+            Catch timing problems across a whole delivery. Files stay on this
+            device. The CSV omits names and dialogue.
+          </p>
+        </div>
+        <div class="picker">
+          <input id="files" type="file" accept=".srt,.vtt" multiple hidden />
+          <button id="open">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6" /></svg
+            ><span data-i="pick">Choose files</span>
+          </button>
+          <p data-i="hint">
+            Or drop files here. Up to 100 UTF-8 files, 2 MB each, 25 MB total.
+          </p>
+        </div>
+      </section>
+      <p id="error" role="alert" hidden></p>
+      <section class="results" aria-labelledby="head">
+        <div class="row">
+          <div>
+            <h2 id="head">Sample files</h2>
+            <p id="stats" aria-live="polite" role="status"></p>
+          </div>
+          <div class="controls">
+            <label
+              ><span data-i="threshold">Minimum overlap</span>
+              <select id="threshold">
+                <option value="1">1 ms</option>
+                <option value="80">80 ms</option>
+                <option value="250">250 ms</option>
+                <option value="500">500 ms</option>
+              </select></label
+            >
+            <button class="outline" id="clear" data-i="clear">Clear</button>
+            <button id="csv" data-i="csv">Export CSV</button>
+          </div>
+        </div>
+        <div class="split">
+          <div class="panel">
+            <div class="bar">
+              <h3 data-i="batch">Files</h3>
+              <span data-i="flags">Findings</span>
+            </div>
+            <div id="list"></div>
+          </div>
+          <div class="panel">
+            <div class="bar">
+              <h3 id="selected"></h3>
+              <span id="count"></span>
+            </div>
+            <div id="findings" tabindex="0"></div>
+          </div>
+        </div>
+      </section>
+      <p class="note" data-i="note">
+        Overlap can be intentional, for example when two speakers talk together.
+        Review timing against the video. This check does not edit the source.
+      </p>
+      <details>
+        <summary data-i="details">What does the report cover?</summary>
+        <p data-i="how">
+          Numbers match the order shown above. Line numbers start at 1. A cue
+          with several findings has several rows. A clear file has one summary
+          row.
+        </p>
+        <p data-i="scope">
+          Checks cover timestamps, empty cues, order and overlaps. Includes
+          basic WebVTT headers and settings. Checks do not evaluate reading
+          speed, the meaning of captions, or the full WebVTT specification.
+        </p>
+        <p data-i="limit">
+          Up to 12,000 cue blocks and 100,000 line breaks per file. Reports
+          contain timings and line numbers. Check the report before sharing.
+        </p>
+      </details>
+    </main>
+    <footer>
+      <a id="edit" href="../index.html" data-i="editor">SRT editor</a>
+      <a
+        href="https://github.com/ntbaoheyhey/cuetidy#batch-audit"
+        data-i="cli"
+        rel="noreferrer"
+        >Run in a terminal</a
+      >
+      <a
+        href="https://github.com/ntbaoheyhey/cuetidy/issues/new?template=workflow.yml"
+        rel="noreferrer"
+        data-i="request"
+        >Request a workflow</a
+      >
+    </footer>
+  </body>
+</html>

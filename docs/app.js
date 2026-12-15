@@ -33,6 +33,7 @@
       "Tệp chỉ nằm trong tab này. Bản xuất chỉ gồm chỉnh sửa bạn đã áp dụng. Hãy đối chiếu thời gian với âm thanh.",
     ],
     guide: ["SRT guide", "Hướng dẫn SRT"],
+    batchLink: ["Check up to 100 SRT or VTT files ↗", "Kiểm tra tới 100 tệp SRT hoặc VTT ↗"],
     rule: ["Suggest a rule", "Đề xuất quy tắc"],
     pasted: ["Paste plain SRT text here.", "Dán nội dung SRT vào đây."],
     cancel: ["Cancel", "Hủy"],
@@ -177,6 +178,7 @@
       ? "Kiểm tra và sửa phụ đề SRT hàng loạt | CueTidy"
       : "SRT subtitle checker and batch repair | CueTidy";
     $("howto").href = vi ? "huong-dan/index.html" : "guide/index.html";
+    $("batchLink").href = "audit/index.html?lang=" + (vi ? "vi" : "en");
     $("howto").parentElement.setAttribute(
       "aria-label",
       vi ? "Trợ giúp" : "Help",

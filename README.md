@@ -1,10 +1,27 @@
 # CueTidy
 
-[Open the free subtitle checker](https://ntbaoheyhey.github.io/cuetidy/) · [Download the offline edition](https://github.com/ntbaoheyhey/cuetidy/releases/latest) · [Tiếng Việt](#tiếng-việt)
+[Batch SRT and VTT check](https://ntbaoheyhey.github.io/cuetidy/audit/) · [SRT editor](https://ntbaoheyhey.github.io/cuetidy/) · [Offline ZIP](https://github.com/ntbaoheyhey/cuetidy/releases/latest) · [Tiếng Việt](#tiếng-việt)
 
 Check a batch of SRT subtitles after transcription or translation. Review named timing problems, see each proposed line break, then export the edits you accept. A separate CSV lets a producer review cue numbers and measurements without reading the dialogue.
 
 ![CueTidy showing a line break and timing review for a seven-cue sample](docs/preview.png)
+
+## Batch audit
+
+[Try the three sample tracks](https://ntbaoheyhey.github.io/cuetidy/audit/). The first track has a 600 ms overlap and an empty caption. In the second, a caption ends exactly when it starts. The third has no findings. Choose up to 100 of your own SRT or WebVTT files to get a single CSV. The batch check is read-only.
+
+For an automated delivery check, run the same code in Node.js 20 or newer. No package installation or API key is needed.
+
+```sh
+node docs/audit/check.js --min-ms=500 captions/en.vtt captions/vi.srt > report.csv
+```
+
+Use `node audit/check.js` inside the unzipped offline edition. The default threshold is 1 ms. An overlap at or above the threshold gets flagged once on the later cue, referencing the earlier cue that ends last. [WebVTT allows overlapping cues](https://www.w3.org/TR/webvtt1/#webvtt-cue-timings). A second speaker may be intentional.
+
+- Exit 0 means no findings. Exit 1 means review the CSV. Exit 2 means at least one file could not be processed or the arguments are invalid.
+- File numbers follow input order, starting at 1. The report omits filenames, cue identifiers and dialogue. It includes line numbers and times. Save the ordered file list separately if another person needs to reproduce a result.
+- Checks include invalid intervals, missing or tag-only text, out-of-order starts and malformed timing lines. Use this for ordinary subtitle tracks. It skips WebVTT notes, styles and regions and does not validate positioning or compare against audio.
+- Each UTF-8 file is limited to 2 MB, 12,000 cue blocks and 100,000 line breaks. The batch limit is 25 MB. The SRT editor below has its own limits.
 
 ## Try a review
 
@@ -31,6 +48,8 @@ For teams with an existing delivery checklist, a small paid pilot starts at **US
 [Describe a workflow](https://github.com/ntbaoheyhey/cuetidy/issues/new?template=workflow.yml) with a fictional example, acceptance criteria and a budget if you have one. Requests are public. Never include a real client file, contact details or payment information. An issue is an inquiry. Scope, delivery, price and a suitable payment channel need agreement before any paid work begins. Development is AI-assisted. The existing tool, bug reports and normal feature requests are free.
 
 ## Tiếng Việt
+
+[Kiểm tra hàng loạt SRT và VTT](https://ntbaoheyhey.github.io/cuetidy/audit/?lang=vi) để rà soát tới 100 tệp trong một lượt. Chọn ngưỡng chồng giờ rồi xuất một báo cáo CSV. Số tệp trong báo cáo theo thứ tự hiển thị, bắt đầu từ 1. Tên tệp và lời thoại được giữ ngoài báo cáo. Hãy đối chiếu với video vì hai người nói cùng lúc có thể cần phụ đề hiện đồng thời.
 
 [Hướng dẫn sửa ba lỗi SRT](https://ntbaoheyhey.github.io/cuetidy/huong-dan/) · [Mở tệp thực hành](https://ntbaoheyhey.github.io/cuetidy/?lang=vi&sample=ferry)
 
