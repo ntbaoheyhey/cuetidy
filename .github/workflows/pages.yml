@@ -44,6 +44,6 @@ jobs:
           retention-days: 1
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-      - name: Notify participating search engines about the three public pages
+      - name: Notify participating search engines about updated pages
         if: github.event_name == 'workflow_dispatch' && inputs.announce
         run: node .github/notify.mjs
